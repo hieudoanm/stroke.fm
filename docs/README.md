@@ -82,14 +82,14 @@ make run 6 FINETUNE_MODE=smoke
 
 ## Application surface
 
-| Surface               | Purpose                                                                                                          |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `packages/pipeline`   | `stroke-fm-pipeline` distribution (`stroke_ai` import): OpenNeuro client, registry, downloads, fMRIPrep, tensors |
-| `packages/libs/model` | `stroke-fm-model` distribution (`stroke_model` import): transformer, pretraining, fine-tuning, validation        |
-| `packages/landing`    | unified pipeline/model/download Next.js static-export site                                                       |
-| `scripts/`            | workflow dispatch helpers                                                                                        |
-| `assets/`             | canonical monochrome branding SVG→PNG pipeline                                                                   |
-| `.github/workflows/`  | CI, landing CI/deploy, numbered pipeline workflows `01`–`06`                                                     |
+| Surface                     | Purpose                                                                                                          |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `packages/pipelines/stroke` | `stroke-fm-pipeline` distribution (`stroke_ai` import): OpenNeuro client, registry, downloads, fMRIPrep, tensors |
+| `packages/libs/model`       | `stroke-fm-model` distribution (`stroke_model` import): transformer, pretraining, fine-tuning, validation        |
+| `packages/landing`          | unified pipeline/model/download Next.js static-export site                                                       |
+| `scripts/`                  | workflow dispatch helpers                                                                                        |
+| `assets/`                   | canonical monochrome branding SVG→PNG pipeline                                                                   |
+| `.github/workflows/`        | CI, landing CI/deploy, numbered pipeline workflows `01`–`06`                                                     |
 
 ## Current implementation status
 

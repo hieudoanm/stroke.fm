@@ -4,7 +4,7 @@
 
 | Layer                 | Where                                   | What                                                                |
 | --------------------- | --------------------------------------- | ------------------------------------------------------------------- |
-| Pipeline unit tests   | `packages/pipeline/tests/`              | classification, catalog, registry, shards, preprocessing math       |
+| Pipeline unit tests   | `packages/pipelines/stroke/tests/`      | classification, catalog, registry, shards, preprocessing math       |
 | Model unit tests      | `packages/libs/model/tests/`            | tokenization, masking, training data, checkpoints, cohorts, metrics |
 | Synthetic model smoke | workflow 05/06 smoke modes or local CPU | tiny tensors; no imaging downloads                                  |
 | Workflow validation   | local                                   | `actionlint`, shell syntax, `make run 1..6 DRY_RUN=1`               |
@@ -14,9 +14,9 @@
 ## Required local checks
 
 ```bash
-uv run --no-sync --project packages/pipeline pytest packages/pipeline/tests -q
+uv run --no-sync --project packages/pipelines/stroke pytest packages/pipelines/stroke/tests -q
 uv run --no-sync --project packages/libs/model pytest packages/libs/model/tests -q
-uv run --no-sync --project packages/pipeline ruff check packages/pipeline/src packages/pipeline/tests
+uv run --no-sync --project packages/pipelines/stroke ruff check packages/pipelines/stroke/src packages/pipelines/stroke/tests
 uv run --no-sync --project packages/libs/model ruff check packages/libs/model/src packages/libs/model/tests
 actionlint .github/workflows/*.yml .github/workflows/*.yaml
 pnpm --filter @stroke.fm/landing run lint

@@ -2,7 +2,7 @@
 
 Allowed technologies and dependency policy.
 
-## Pipeline Python (`packages/pipeline`)
+## Pipeline Python (`packages/pipelines/stroke`)
 
 - Python ≥3.12 managed exclusively by `uv`; `uv.lock` committed.
 - Stdlib GraphQL/download/client implementation for base operations.

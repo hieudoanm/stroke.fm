@@ -74,7 +74,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Install metadata tools
         run: |
-          uv sync --locked --project packages/pipeline
+          uv sync --locked --project packages/pipelines/stroke
       - name: Select datasets
         env:
           DATASET_IDS: ${{ inputs.dataset_ids }}
@@ -92,7 +92,7 @@ jobs:
             if [ -f openneuro-fmri-catalog.tar.gz ]; then
               tar -xzf openneuro-fmri-catalog.tar.gz -C artifacts
             elif [ -n "$DATASET_IDS" ]; then
-              uv run --no-sync --project packages/pipeline stroke-fm-pipeline catalog --dataset-ids "$DATASET_IDS" --include-files \
+              uv run --no-sync --project packages/pipelines/stroke stroke-fm-pipeline catalog --dataset-ids "$DATASET_IDS" --include-files \
                 --output artifacts/openneuro_fmri_catalog.jsonl
             else
               echo "Provide dataset_ids, a catalog_run_id containing openneuro-fmri-catalog, or a fixed dataset registry" >&2
@@ -100,7 +100,7 @@ jobs:
             fi
             args=(artifacts/openneuro_fmri_catalog.jsonl --output artifacts/fmriprep_datasets.json)
             if [ -n "$MAX_DATASETS" ]; then args+=(--max-datasets "$MAX_DATASETS"); fi
-            uv run --no-sync --project packages/pipeline stroke-fm-pipeline select-fmriprep-datasets "${args[@]}"
+            uv run --no-sync --project packages/pipelines/stroke stroke-fm-pipeline select-fmriprep-datasets "${args[@]}"
           fi
       - name: Build matrix chunks
         id: chunks
@@ -141,7 +141,7 @@ jobs:
           python-version: '3.12'
       - name: Install production tools
         run: |
-          uv sync --locked --project packages/pipeline --extra data
+          uv sync --locked --project packages/pipelines/stroke --extra data
       - name: Prepare FreeSurfer license
         env:
           FREESURFER_LICENSE_B64: ${{ secrets.FREESURFER_LICENSE_B64 }}
@@ -176,7 +176,7 @@ jobs:
           )
           if [ "$CLEANUP_WORK" = "true" ]; then args+=(--cleanup-work); fi
           if [ "$SKIP_EXISTING" != "true" ]; then args+=(--no-skip-existing); fi
-          uv run --no-sync --project packages/pipeline stroke-fm-pipeline production-preprocess "${args[@]}"
+          uv run --no-sync --project packages/pipelines/stroke stroke-fm-pipeline production-preprocess "${args[@]}"
       - name: Optional object-store sync
         if: ${{ vars.DATA_BUCKET_URI != '' }}
         env:

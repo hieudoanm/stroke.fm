@@ -19,7 +19,7 @@ describe('OperationsSection', () => {
       screen.getByRole('link', { name: 'Inspect the full list' })
     ).toHaveAttribute(
       'href',
-      'https://github.com/hieudoanm/stroke.fm/blob/master/packages/pipeline/configs/catalog/openneuro_fmri.yaml'
+      'https://github.com/hieudoanm/stroke.fm/blob/master/packages/pipelines/stroke/configs/catalog/openneuro_fmri.yaml'
     );
     expect(
       screen.queryByText(/All public OpenNeuro MRI datasets/)

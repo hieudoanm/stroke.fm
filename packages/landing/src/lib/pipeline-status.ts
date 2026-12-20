@@ -22,7 +22,7 @@ export const OPENNEURO_REGISTRY = {
   scannedDatasetCount: 1214,
   datasetCount: 960,
   participantCount: 44002,
-  href: 'https://github.com/hieudoanm/stroke.fm/blob/master/packages/pipeline/configs/catalog/openneuro_fmri.yaml',
+  href: 'https://github.com/hieudoanm/stroke.fm/blob/master/packages/pipelines/stroke/configs/catalog/openneuro_fmri.yaml',
 };
 
 export const OPENNEURO_DATASETS: DatasetUse[] = [

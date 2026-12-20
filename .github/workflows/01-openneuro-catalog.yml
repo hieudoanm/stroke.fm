@@ -40,7 +40,7 @@ jobs:
           python-version: '3.12'
       - name: Install
         run: |
-          uv sync --locked --project packages/pipeline
+          uv sync --locked --project packages/pipelines/stroke
       - name: Scan OpenNeuro metadata
         env:
           MAX_DATASETS: ${{ inputs.max_datasets || '' }}
@@ -52,12 +52,12 @@ jobs:
           args=(--include-files --workers "$WORKERS" --output artifacts/openneuro_fmri_catalog.jsonl)
           if [ -n "$MAX_DATASETS" ]; then args+=(--max-datasets "$MAX_DATASETS"); fi
           if [ -n "$DATASET_IDS" ]; then args+=(--dataset-ids "$DATASET_IDS"); fi
-          uv run --no-sync --project packages/pipeline stroke-fm-pipeline catalog "${args[@]}"
+          uv run --no-sync --project packages/pipelines/stroke stroke-fm-pipeline catalog "${args[@]}"
       - name: Build shard plan
         env:
           SHARD_GB: ${{ inputs.shard_gb || '25' }}
         run: |
-          uv run --no-sync --project packages/pipeline stroke-fm-pipeline plan artifacts/openneuro_fmri_catalog.jsonl \
+          uv run --no-sync --project packages/pipelines/stroke stroke-fm-pipeline plan artifacts/openneuro_fmri_catalog.jsonl \
             --output artifacts/openneuro_fmri_shards.json \
             --shard-gb "$SHARD_GB" \
             --prefer cifti \

@@ -3,7 +3,7 @@
 Monorepo for building, validating, and distributing a stroke-aware brain foundation model from
 functional MRI. It combines:
 
-- the OpenNeuro/fMRIPrep data pipeline formerly in `stroke.ai` (`packages/pipeline`), and
+- the OpenNeuro/fMRIPrep data pipeline formerly in `stroke.ai` (`packages/pipelines/stroke`), and
 - the masked spatiotemporal transformer formerly in `stroke.model` (`packages/libs/model`).
 
 The repository is intentionally lightweight locally. Metadata scans and synthetic smoke tests are
@@ -23,15 +23,15 @@ Actions runners.
 
 ## Repository layout
 
-| Path                  | Contents                                                                                                                                |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/pipeline`   | `stroke-fm-pipeline` Python distribution (`stroke_ai` import package): OpenNeuro catalogue, registry, download, fMRIPrep, tensorization |
-| `packages/libs/model` | `stroke-fm-model` Python distribution (`stroke_model` import package): foundation model, fine-tuning, validation, case-study code       |
-| `packages/landing`    | Unified one-page pipeline/model/download site deployed to GitHub Pages                                                                  |
-| `.github/workflows`   | CI, landing deployment, and numbered pipeline workflows `01`–`06`                                                                       |
-| `scripts/pipeline`    | GitHub CLI dispatch wrappers for the numbered workflows                                                                                 |
-| `docs/`               | Architecture, operational, data, and testing documentation                                                                              |
-| `assets/`             | Monochrome stroke.fm branding and generated social/landing images                                                                       |
+| Path                        | Contents                                                                                                                                |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/pipelines/stroke` | `stroke-fm-pipeline` Python distribution (`stroke_ai` import package): OpenNeuro catalogue, registry, download, fMRIPrep, tensorization |
+| `packages/libs/model`       | `stroke-fm-model` Python distribution (`stroke_model` import package): foundation model, fine-tuning, validation, case-study code       |
+| `packages/landing`          | Unified one-page pipeline/model/download site deployed to GitHub Pages                                                                  |
+| `.github/workflows`         | CI, landing deployment, and numbered pipeline workflows `01`–`06`                                                                       |
+| `scripts/pipeline`          | GitHub CLI dispatch wrappers for the numbered workflows                                                                                 |
+| `docs/`                     | Architecture, operational, data, and testing documentation                                                                              |
+| `assets/`                   | Monochrome stroke.fm branding and generated social/landing images                                                                       |
 
 The Python import modules remain `stroke_ai` and `stroke_model` to avoid unnecessary code churn,
 while distributions and CLIs use the user-facing `stroke-fm` brand.
@@ -39,7 +39,7 @@ while distributions and CLIs use the user-facing `stroke-fm` brand.
 ## Data scope
 
 The fixed pretraining registry at
-[`packages/pipeline/configs/catalog/openneuro_fmri.yaml`](packages/pipeline/configs/catalog/openneuro_fmri.yaml)
+[`packages/pipelines/stroke/configs/catalog/openneuro_fmri.yaml`](packages/pipelines/stroke/configs/catalog/openneuro_fmri.yaml)
 contains **960 OpenNeuro fMRI datasets** covering approximately **44,002 participants**. It was
 produced by a metadata-only scan of 1,214 public MRI dataset nodes. This registry is deliberately
 broad: it is foundation-model pretraining data, not a claim that every dataset is stroke-specific.
@@ -121,9 +121,9 @@ The wrappers default to `hieudoanm/stroke.fm` and the current local branch. Over
 Pipeline package:
 
 ```bash
-uv sync --locked --project packages/pipeline --extra dev --extra data
-uv run --no-sync --project packages/pipeline pytest packages/pipeline/tests
-uv run --no-sync --project packages/pipeline ruff check packages/pipeline/src packages/pipeline/tests
+uv sync --locked --project packages/pipelines/stroke --extra dev --extra data
+uv run --no-sync --project packages/pipelines/stroke pytest packages/pipelines/stroke/tests
+uv run --no-sync --project packages/pipelines/stroke ruff check packages/pipelines/stroke/src packages/pipelines/stroke/tests
 ```
 
 Model package:

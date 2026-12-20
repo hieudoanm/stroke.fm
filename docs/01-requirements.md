@@ -2,7 +2,7 @@
 
 ## Functional requirements
 
-### Pipeline (`packages/pipeline`)
+### Pipeline (`packages/pipelines/stroke`)
 
 - **FR-1** `stroke-fm-pipeline catalog` — paginate the OpenNeuro GraphQL API (`modality=MRI`), fetch
   recursive file trees concurrently, classify functional files, and emit JSONL plus summary.
