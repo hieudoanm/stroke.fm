@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stroke-fm-pipeline"
-version = "0.1.0"
+version = "0.0.1"
 description = "OpenNeuro fMRI cataloguing and GitHub Actions orchestration for stroke brain foundation models"
 readme = "README.md"
 requires-python = ">=3.12"
