@@ -21,8 +21,8 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: '3.12'
-      - run: uvx ruff@0.17.7 check packages/pipeline/src packages/pipeline/tests packages/model/src packages/model/tests
-      - run: uvx ruff@0.17.7 format --check packages/pipeline/src packages/pipeline/tests packages/model/src packages/model/tests
+      - run: uvx ruff@0.17.7 check packages/pipeline/src packages/pipeline/tests packages/libs/model/src packages/libs/model/tests
+      - run: uvx ruff@0.17.7 format --check packages/pipeline/src packages/pipeline/tests packages/libs/model/src packages/libs/model/tests
 
   test-pipeline:
     runs-on: ubuntu-latest
@@ -42,12 +42,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install
-        run: uv sync --locked --project packages/model --extra dev --extra data
+        run: uv sync --locked --project packages/libs/model --extra dev --extra data
       - name: Unit tests
-        run: uv run --no-sync --project packages/model pytest packages/model/tests
+        run: uv run --no-sync --project packages/libs/model pytest packages/libs/model/tests
       - name: Synthetic pretraining smoke test
         run: |
-          uv run --no-sync --project packages/model python -m stroke_model.train \
+          uv run --no-sync --project packages/libs/model python -m stroke_model.train \
             --synthetic \
             --epochs 1 \
             --limit-steps 2 \
@@ -57,7 +57,7 @@ jobs:
             --model-config smoke
       - name: Synthetic fine-tuning smoke test
         run: |
-          uv run --no-sync --project packages/model python -m stroke_model.finetune \
+          uv run --no-sync --project packages/libs/model python -m stroke_model.finetune \
             --synthetic \
             --task-type regression \
             --epochs 1 \

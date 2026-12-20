@@ -48,12 +48,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install dependencies
-        run: uv sync --locked --project packages/model --extra dev
+        run: uv sync --locked --project packages/libs/model --extra dev
       - name: Train one synthetic smoke epoch
         env:
           EPOCHS: ${{ inputs.epochs }}
         run: |
-          uv run --no-sync --project packages/model python -m stroke_model.train \
+          uv run --no-sync --project packages/libs/model python -m stroke_model.train \
             --synthetic \
             --epochs "$EPOCHS" \
             --output-root runs/smoke \
@@ -74,7 +74,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install
-        run: uv sync --locked --project packages/model
+        run: uv sync --locked --project packages/libs/model
       - name: Train
         env:
           DATA_ROOT: ${{ inputs.data_root }}
@@ -83,7 +83,7 @@ jobs:
           NPROC: ${{ inputs.nproc_per_node }}
           MODEL_CONFIG: ${{ inputs.model_config }}
         run: |
-          uv run --no-sync --project packages/model torchrun --standalone --nproc_per_node="$NPROC" \
+          uv run --no-sync --project packages/libs/model torchrun --standalone --nproc_per_node="$NPROC" \
             -m stroke_model.train \
             --data-root "$DATA_ROOT" \
             --output-root "$OUTPUT_ROOT" \

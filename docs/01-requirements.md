@@ -16,7 +16,7 @@
 - **FR-9** `stroke-fm-pipeline update-registry` — refresh the fixed qualifying OpenNeuro registry using
   metadata only.
 
-### Model (`packages/model`)
+### Model (`packages/libs/model`)
 
 - **FR-10** `stroke-fm-train` — train the masked spatiotemporal transformer with synthetic,
   single-process, or `torchrun` distributed execution.

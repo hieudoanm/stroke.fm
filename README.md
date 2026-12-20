@@ -4,7 +4,7 @@ Monorepo for building, validating, and distributing a stroke-aware brain foundat
 functional MRI. It combines:
 
 - the OpenNeuro/fMRIPrep data pipeline formerly in `stroke.ai` (`packages/pipeline`), and
-- the masked spatiotemporal transformer formerly in `stroke.model` (`packages/model`).
+- the masked spatiotemporal transformer formerly in `stroke.model` (`packages/libs/model`).
 
 The repository is intentionally lightweight locally. Metadata scans and synthetic smoke tests are
 safe; imaging downloads, fMRIPrep, corpus training, and cohort validation are delegated to GitHub
@@ -23,15 +23,15 @@ Actions runners.
 
 ## Repository layout
 
-| Path                | Contents                                                                                                                                |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/pipeline` | `stroke-fm-pipeline` Python distribution (`stroke_ai` import package): OpenNeuro catalogue, registry, download, fMRIPrep, tensorization |
-| `packages/model`    | `stroke-fm-model` Python distribution (`stroke_model` import package): foundation model, fine-tuning, validation, case-study code       |
-| `packages/landing`  | Unified one-page pipeline/model/download site deployed to GitHub Pages                                                                  |
-| `.github/workflows` | CI, landing deployment, and numbered pipeline workflows `01`–`06`                                                                       |
-| `scripts/pipeline`  | GitHub CLI dispatch wrappers for the numbered workflows                                                                                 |
-| `docs/`             | Architecture, operational, data, and testing documentation                                                                              |
-| `assets/`           | Monochrome stroke.fm branding and generated social/landing images                                                                       |
+| Path                  | Contents                                                                                                                                |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/pipeline`   | `stroke-fm-pipeline` Python distribution (`stroke_ai` import package): OpenNeuro catalogue, registry, download, fMRIPrep, tensorization |
+| `packages/libs/model` | `stroke-fm-model` Python distribution (`stroke_model` import package): foundation model, fine-tuning, validation, case-study code       |
+| `packages/landing`    | Unified one-page pipeline/model/download site deployed to GitHub Pages                                                                  |
+| `.github/workflows`   | CI, landing deployment, and numbered pipeline workflows `01`–`06`                                                                       |
+| `scripts/pipeline`    | GitHub CLI dispatch wrappers for the numbered workflows                                                                                 |
+| `docs/`               | Architecture, operational, data, and testing documentation                                                                              |
+| `assets/`             | Monochrome stroke.fm branding and generated social/landing images                                                                       |
 
 The Python import modules remain `stroke_ai` and `stroke_model` to avoid unnecessary code churn,
 while distributions and CLIs use the user-facing `stroke-fm` brand.
@@ -129,15 +129,15 @@ uv run --no-sync --project packages/pipeline ruff check packages/pipeline/src pa
 Model package:
 
 ```bash
-uv sync --locked --project packages/model --extra dev --extra data
-uv run --no-sync --project packages/model pytest packages/model/tests
-uv run --no-sync --project packages/model ruff check packages/model/src packages/model/tests
+uv sync --locked --project packages/libs/model --extra dev --extra data
+uv run --no-sync --project packages/libs/model pytest packages/libs/model/tests
+uv run --no-sync --project packages/libs/model ruff check packages/libs/model/src packages/libs/model/tests
 ```
 
 Synthetic pretraining smoke test:
 
 ```bash
-uv run --no-sync --project packages/model python -m stroke_model.train \
+uv run --no-sync --project packages/libs/model python -m stroke_model.train \
   --synthetic --epochs 1 --limit-steps 1 --batch-size 2 \
   --output-root runs/smoke --model-config smoke
 ```
@@ -145,11 +145,11 @@ uv run --no-sync --project packages/model python -m stroke_model.train \
 Synthetic supervised fine-tuning smoke tests:
 
 ```bash
-uv run --no-sync --project packages/model python -m stroke_model.finetune \
+uv run --no-sync --project packages/libs/model python -m stroke_model.finetune \
   --synthetic --task-type regression --epochs 1 --limit-steps 1 \
   --batch-size 4 --output-root runs/finetune-regression --model-config smoke --cpu
 
-uv run --no-sync --project packages/model python -m stroke_model.finetune \
+uv run --no-sync --project packages/libs/model python -m stroke_model.finetune \
   --synthetic --task-type classification --epochs 1 --limit-steps 1 \
   --batch-size 4 --output-root runs/finetune-classification --model-config smoke --cpu
 ```

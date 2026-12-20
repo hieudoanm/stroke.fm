@@ -1,7 +1,7 @@
 # 05 — Data Model
 
 Artifacts exchanged between pipeline, training, and validation stages. Normative schemas live in
-`packages/pipeline/src/stroke_ai/` and `packages/model/src/stroke_model/`.
+`packages/pipeline/src/stroke_ai/` and `packages/libs/model/src/stroke_model/`.
 
 ## OpenNeuro catalog record (JSONL)
 

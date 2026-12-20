@@ -82,16 +82,16 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install
-        run: uv sync --locked --project packages/model --extra dev --extra data
+        run: uv sync --locked --project packages/libs/model --extra dev --extra data
       - name: Synthetic regression fine-tune
         run: |
-          uv run --no-sync --project packages/model python -m stroke_model.finetune \
+          uv run --no-sync --project packages/libs/model python -m stroke_model.finetune \
             --synthetic --task-type regression --epochs 2 --limit-steps 2 \
             --batch-size 4 --num-workers 0 --model-config smoke --cpu \
             --output-root runs/finetune-smoke/regression
       - name: Synthetic classification fine-tune
         run: |
-          uv run --no-sync --project packages/model python -m stroke_model.finetune \
+          uv run --no-sync --project packages/libs/model python -m stroke_model.finetune \
             --synthetic --task-type classification --epochs 2 --limit-steps 2 \
             --batch-size 4 --num-workers 0 --model-config smoke --cpu \
             --output-root runs/finetune-smoke/classification
@@ -111,7 +111,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install
-        run: uv sync --locked --project packages/model --extra data
+        run: uv sync --locked --project packages/libs/model --extra data
       - name: Check production inputs
         env:
           TENSOR_ROOT: ${{ inputs.tensor_root }}
@@ -133,8 +133,8 @@ jobs:
           if [ "$EXPERIMENT" != all ]; then configs=("$EXPERIMENT"); fi
           for experiment in "${configs[@]}"; do
             dataset_id="${experiment%%-*}"
-            uv run --no-sync --project packages/model stroke-fm-cohort \
-              --config "packages/model/configs/finetune/${experiment}.json" \
+            uv run --no-sync --project packages/libs/model stroke-fm-cohort \
+              --config "packages/libs/model/configs/finetune/${experiment}.json" \
               --bids-dataset-root "${BIDS_ROOT}/${dataset_id}" \
               --tensor-root "$TENSOR_ROOT" \
               --output "${OUTPUT_ROOT}/manifests/${experiment}.json"
@@ -158,7 +158,7 @@ jobs:
           for experiment in "${configs[@]}"; do
             if [ "$VALIDATION_SCHEME" = kfold ]; then
               for ((fold=0; fold<FOLDS; fold++)); do
-                uv run --no-sync --project packages/model stroke-fm-finetune \
+                uv run --no-sync --project packages/libs/model stroke-fm-finetune \
                   --manifest "${OUTPUT_ROOT}/manifests/${experiment}.json" \
                   --checkpoint "$FOUNDATION_CHECKPOINT" \
                   --output-root "${OUTPUT_ROOT}/${experiment}/fold-${fold}" \
@@ -168,7 +168,7 @@ jobs:
                   "${freeze_args[@]}"
               done
             else
-              uv run --no-sync --project packages/model stroke-fm-finetune \
+              uv run --no-sync --project packages/libs/model stroke-fm-finetune \
                 --manifest "${OUTPUT_ROOT}/manifests/${experiment}.json" \
                 --checkpoint "$FOUNDATION_CHECKPOINT" \
                 --output-root "${OUTPUT_ROOT}/${experiment}/holdout" \
@@ -183,7 +183,7 @@ jobs:
           OUTPUT_ROOT: ${{ inputs.output_root }}
           FOUNDATION_CHECKPOINT: ${{ inputs.foundation_checkpoint }}
         run: |
-          uv run --no-sync --project packages/model stroke-fm-case-study \
+          uv run --no-sync --project packages/libs/model stroke-fm-case-study \
             --dataset-id ds004498 \
             --tensor-root "$TENSOR_ROOT" \
             --checkpoint "$FOUNDATION_CHECKPOINT" \

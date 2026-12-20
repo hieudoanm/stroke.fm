@@ -10,7 +10,7 @@ Allowed technologies and dependency policy.
 - `dev` extra: pinned `pytest` and `ruff`.
 - Distribution/CLI name is `stroke-fm-pipeline`; import package remains `stroke_ai`.
 
-## Model Python (`packages/model`)
+## Model Python (`packages/libs/model`)
 
 - Python ≥3.12 managed exclusively by `uv`; independent `uv.lock` committed.
 - Pinned PyTorch/NumPy runtime; `data` extra adds nibabel for lesion masks.

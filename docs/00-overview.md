@@ -11,7 +11,7 @@ Product vision and scope for `stroke.fm`.
 - **What it is not:** a clinical diagnostic product, a released pretrained checkpoint, or proof
   that broad OpenNeuro pretraining is itself stroke validation.
 - **Surfaces:** `stroke-fm-pipeline` CLI (`packages/pipeline`), `stroke-fm-*` training/validation CLIs
-  (`packages/model`), six numbered GitHub Actions workflows, `scripts/pipeline/01–06` dispatch
+  (`packages/libs/model`), six numbered GitHub Actions workflows, `scripts/pipeline/01–06` dispatch
   wrappers, a unified one-page Next.js landing site, and canonical branding assets.
 
 ## Data position
