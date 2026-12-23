@@ -1,0 +1,7 @@
+# stroke.fm
+
+> stroke.fm catalogues public OpenNeuro fMRI datasets, orchestrates fMRIPrep fsLR CIFTI preprocessing and masked foundation-model training on GitHub Actions, validates participant-disjoint stroke cohorts, and publishes verified model artifacts.
+
+- Site: https://hieudoanm.github.io/stroke.fm/
+- Source: https://github.com/hieudoanm/stroke.fm
+- License: MIT
