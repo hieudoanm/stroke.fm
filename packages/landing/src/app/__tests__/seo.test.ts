@@ -38,7 +38,23 @@ describe('SEO metadata', () => {
 describe('SEO metadata routes', () => {
   it('allows crawlers and points to the sitemap', () => {
     expect(robots()).toEqual({
-      rules: [{ userAgent: '*', allow: '/' }],
+      rules: [
+        { userAgent: '*', allow: '/' },
+        {
+          userAgent: [
+            'GPTBot',
+            'OAI-SearchBot',
+            'ChatGPT-User',
+            'ClaudeBot',
+            'Claude-User',
+            'PerplexityBot',
+            'Google-Extended',
+            'Applebot-Extended',
+            'CCBot',
+          ],
+          allow: '/',
+        },
+      ],
       sitemap: `${SITE_URL}sitemap.xml`,
     });
   });
