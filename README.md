@@ -10,6 +10,10 @@ The repository is intentionally lightweight locally. Metadata scans and syntheti
 safe; imaging downloads, fMRIPrep, corpus training, and cohort validation are delegated to GitHub
 Actions runners.
 
+## Screenshots
+
+![stroke.fm — pipeline status, dataset registry, and model downloads](packages/landing/screenshots/00-home.png)
+
 ## Workflow status
 
 | No. | Name                               | Description                                                                        | Status                                                                                                                                                                                                                                                         |
